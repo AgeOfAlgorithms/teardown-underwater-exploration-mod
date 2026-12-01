@@ -77,6 +77,16 @@ local function declare()
 	local mod = wbModId and wbModId({vox = "MOD/vox/inv_airtank.vox"}) or ""
 	if mod ~= "" then SetString(k .. ".mod", mod) end
 	SetString(k .. ".tip", "Fires spears under water|Spear racks refill it (E)")
+	-- what one item is made of, in grams (the Inventory's .materials: crafting, metal detectors; its MODDING.md,
+	-- "What items are made of"). Written here on every machine; the garments' helper has no materials field.
+	-- (the same lists as the Wardrobe session's, 2026-12-01)
+	--   harpoon, without its spears: aluminium barrel, plastic grip, steel trigger and line release, rubber bands
+	SetString(k .. ".materials", "aluminium:600 plastic:400 steel:300 rubber:200")
+	--   tank: an aluminium 80 cu ft cylinder (about 14 kg empty), brass valve (copper + zinc), plastic and nylon
+	--   harness, rubber o-rings; the air counts as nothing
+	SetString("inventory.clothing." .. INV_TANK .. ".materials", "aluminium:14000 copper:400 plastic:300 cloth:300 zinc:200 rubber:50")
+	--   flippers, a pair: rubber blades and foot pockets, plastic stiffeners, steel spring straps
+	SetString("inventory.clothing." .. INV_FLIPPERS .. ".materials", "rubber:1000 plastic:400 steel:100")
 end
 
 function DiveInv.serverInit()
